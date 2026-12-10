@@ -1,0 +1,72 @@
+{
+  "n_total": 19735,
+  "n_development": 5920,
+  "n_gap": 289,
+  "n_analysis": 13526,
+  "first": "2016-01-11 17:00:00",
+  "last": "2016-05-27 18:00:00",
+  "development_end": "2016-02-21 19:30:00",
+  "analysis_start": "2016-02-23 19:50:00",
+  "missing_values": 0,
+  "duplicate_timestamps": 0,
+  "data_exclusions": 0,
+  "RH6_boundary_all": 2203,
+  "RH6_boundary_analysis": 1452,
+  "target_unique": 92,
+  "sha256_data": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d",
+  "sha256_jar": "2d367c244b729877fdaf0608884cf97ae964a8035c3020215b799812143a5b11",
+  "python": "3.13.16",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "java": "21.0.12.1",
+  "primary": {
+    "k": 4,
+    "L_samples": 144,
+    "L_hours": 24,
+    "seed": 5030,
+    "jitter_Wh": 5
+  },
+  "inference": "Circular-shift surrogate p-values (S=999), Holm-adjusted; approximate stationarity assumed.",
+  "JIDT_MI_Theiler_psiN_offset_bits": 0.030883611902973594,
+  "elapsed_seconds": 270.1266555786133,
+  "diagnostics": {
+    "primary_configuration": "A_development_fixed",
+    "A_B_pairing": "B is an affine rescaling of the exact already-noisy A analysis matrix",
+    "C_internal_noise": "JIDT 1.6.1 NORMALISE=true, NOISE_LEVEL_TO_ADD=1e-8; five unseeded repetitions",
+    "neighbour_diagnostic": "scipy cKDTree, max norm, six-coordinate joint representation, self excluded",
+    "inference": "see significance_tests"
+  },
+  "k_sensitivity": {
+    "extended_k_values": [
+      4,
+      8,
+      12,
+      20,
+      40
+    ],
+    "primary_changed": false,
+    "interpretation": "Sensitivity only; no k selection."
+  },
+  "significance_tests": {
+    "rq1": "circular-shift p-values, S=999, Holm across four sensors",
+    "rq2": "local conditional permutation (Runge 2018, k_perm=5, candidates outside +-L) and circular shift, S=999",
+    "family": "Holm across the six planned primary tests (4 MI + 2 CMI)",
+    "persistence_test": "CMI at L=0/6/24/48 h against 199 day-shifted sources",
+    "transfer_entropy": "I(X_t; Y_t+1 | Y_t..t-2, Z_t+1), k=4, random-permutation vs circular-shift nulls, S=199",
+    "te_robustness": "E->RH_2 at +-24 h: 999 shifts; lags 20/30/60 min; k=8; context without RH_6; E->T2 lags 30/60 min",
+    "te_sign_check": "hour-demeaned correlation of E_t with later RH_2/T2 change (descriptive)",
+    "checkpoints": "results/checkpoints/*.npz allow interrupted runs to resume with identical results",
+    "supplementary": "scikit-learn gradient boosting under interval/day/week splits (not an information estimate)"
+  },
+  "transfer_entropy_checks": {
+    "te_drift_checks": "E->RH_2 against shifts restricted to 1-7 days (S=999) and with a 1-h target history; RH_2->E with 1-7-day shifts",
+    "te_phase_check": "E->RH_2 against all whole-day circular shifts, on the full TE sample and on the first 93 complete days (13,392 rows) where every shift keeps every row clock slot",
+    "interpretation": "TE reported as exploratory predictive information, not causal effect"
+  },
+  "surrogate_checks": {
+    "local_permutation_diagnostics": "share of swaps from candidate ranks 1-5, 6-55, beyond 55 in the pool, outside the pool; pool sizes; context distances",
+    "rq2_detectable_excess": "null 95th percentile minus null mean of the local-permutation distributions (a property of the reference, not a power analysis)",
+    "calibration": "100 IAAFT-based null sources per test (E-like for TE; RH_2-like and T2-like for RQ2), 19 surrogates each, false-positive rate at 0.05 with Clopper-Pearson CI and rank uniformity",
+    "calibrated_comparison": "real statistic recomputed with the same 19 orderings as the synthetic null sources; reported as an empirical tail fraction relative to the generator"
+  }
+}
