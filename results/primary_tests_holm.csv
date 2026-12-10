@@ -1,0 +1,7 @@
+question,test,sensor,estimate_bits,p_value,holm_adjusted_p,reject_at_familywise_0.05
+RQ1,"MI, circular shift",T2,0.0878862521342674,0.041,0.21000000000000002,False
+RQ1,"MI, circular shift",RH_2,0.0175846244096934,0.722,1.0,False
+RQ1,"MI, circular shift",T6,0.0858106438543843,0.035,0.21000000000000002,False
+RQ1,"MI, circular shift",RH_6,0.1104591460950191,0.051,0.21000000000000002,False
+RQ2,"CMI, local permutation",T2,-0.027839752997728794,1.0,1.0,False
+RQ2,"CMI, local permutation",RH_2,-0.004072861094953929,0.69,1.0,False

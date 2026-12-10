@@ -1,0 +1,9 @@
+{
+  "n_analysis": 13526,
+  "mean_Wh": 96.85124944551235,
+  "median_Wh": 60.0,
+  "max_Wh": 900.0,
+  "sample_skewness": 3.5650800794812008,
+  "fraction_at_50_or_60_Wh": 0.4194144610380009,
+  "profile_interpretation": "Hour-of-day means of 10-minute Wh observations, not hourly sums or causal occupancy estimates."
+}
